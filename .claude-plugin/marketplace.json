@@ -1,0 +1,12 @@
+{
+  "name": "kymo-skills",
+  "owner": { "name": "DeadCode Labs" },
+  "metadata": { "description": "Agent skills for the Kymo browser." },
+  "plugins": [
+    {
+      "name": "kymo",
+      "source": "./",
+      "description": "Skills for driving web apps with the Kymo browser: kymo and qa."
+    }
+  ]
+}

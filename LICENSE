@@ -1,0 +1,30 @@
+Kymo Skills License
+
+Copyright (c) 2026 Maximiliano Ward. All rights reserved.
+
+"Kymo" means the Kymo app, the kymo executable, their source code, their
+documentation and the agent skills in this repository.
+
+1. You may install and use the released Kymo app, the kymo executable and
+   the skills in this repository free of charge, for personal or commercial
+   work, on any number of computers.
+
+2. Without written permission from the copyright holder, you may not
+   redistribute, sell, rent or sublicense Kymo, or modify it or make works
+   derived from it, except where the law allows it despite this limit. Access
+   to the source code gives no other right to use it.
+
+3. What you make with Kymo, such as flows, reports, screenshots and videos, is
+   not covered by this license.
+
+4. Third-party components included in Kymo, among them axe-core (MPL-2.0),
+   Sparkle and Sentry, stay under their own licenses. Nothing here limits the
+   rights those licenses give you.
+
+5. This license ends if you break its terms. You must then stop using Kymo and
+   delete your copies.
+
+KYMO IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE
+AND NONINFRINGEMENT. TO THE EXTENT THE LAW ALLOWS, THE COPYRIGHT HOLDER IS NOT
+LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM KYMO OR ITS USE.
