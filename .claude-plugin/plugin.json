@@ -3,5 +3,5 @@
   "description": "Skills for driving web apps with the Kymo browser: kymo (log in, read, act and record flows) and qa (exploratory QA with a bug report).",
   "author": { "name": "DeadCode Labs" },
   "homepage": "https://github.com/deadcode-labs/kymo-skills",
-  "license": "SEE LICENSE IN LICENSE"
+  "license": "MIT"
 }

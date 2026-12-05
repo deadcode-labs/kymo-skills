@@ -31,4 +31,4 @@ ln -s "$PWD/skills/qa" ~/.claude/skills/qa
 
 ## License
 
-See [LICENSE](LICENSE).
+The skills are MIT, see [LICENSE](LICENSE). The Kymo app has its own license.
