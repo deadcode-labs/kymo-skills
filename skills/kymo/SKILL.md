@@ -9,7 +9,7 @@ Kymo is a browser made for agents: one session per agent, which starts on the pr
 
 ## 1. Start
 
-- **`list_flows` first.** A saved flow for what you were asked (a login, creating a record) does it in one `run_flow` call, without a model, and is what earlier sessions left for this site. Run it by `name`; it takes a `profile`.
+- **`list_flows` first.** A saved flow for what you were asked (a login, creating a record) does it in one `run_flow` call, without a model, and is what earlier sessions left for this site. Run it by `name`; it takes a `profile`. Every session is saved on its own as `auto-<host>-<time>`: the latest one for your site usually already logs in and reaches the screen you need, so run it (with `from` to skip what you don't need) before driving the page by hand.
 - **Pick the profile** with `list_profiles` and `use_profile` before navigating: switching profiles leaves the page blank. The person named one? Use exactly that one.
 - **`navigate`.** Its result already lists the page's controls and the start of its text, and says `HTTP 404` or `HTTP 500` when the server answered with an error page that may look like the one you asked for.
 
@@ -67,7 +67,7 @@ The action's result mentions console errors and failed requests when there are a
 ## 9. Flows: record what will be repeated
 
 - **`record_start` records a flow, not a video.** Call it, drive the page, add the `wait_for` steps that state what must be true, and `record_stop`, which saves it under its name. Do it for anything you or the person will run again: a login, the setup of a test record.
-- **When `list_flows` had nothing for this site, record the login the first time** (`<site>-login`), and the way to a screen you will check again (`<site>-<screen>`). The next session, or the next verifier, then gets there with one `run_flow` instead of a dozen calls.
+- **Name what will be reused.** Automatic flows hold a whole session, dead ends included. When `list_flows` has no named flow for this site, record the login (`<site>-login`) and the way to a screen you will check again (`<site>-<screen>`) with `record_start`, so the next session or verifier finds them by name.
 - Settings such as `set_viewport`, `set_device`, `set_color_scheme`, `set_offline` and `route` stay on until undone, and are flow steps when called while recording. Undo them when you are done.
 - **`run_flow` fails at a step** that no longer finds its element: it shows the page at the failure. `repair_flow` that step with the new element's `role` and `element_name`, then `run_flow` with `from` at that step.
 - **A video** is `video_start` / `video_stop`. **Evidence of a run** (every call, request, console message and a picture after each action) is `trace_start` / `trace_stop`.
