@@ -9,7 +9,7 @@ Kymo is a browser made for agents: one session per agent, which starts on the pr
 
 ## 1. Start
 
-- **`list_flows` first.** A saved flow for what you were asked (a login, creating a record) does it in one `run_flow` call, without a model, and is what earlier sessions left for this site. Run it by `name`; it takes a `profile`.
+- **`list_flows` first.** A saved flow for what you were asked (a login, creating a record) does it in one `run_flow` call, without a model, and is what earlier sessions left for this site. Run it by `name`; it takes a `profile`. Every session is saved on its own as `auto-<host>-<time>`: the latest one for your site usually already logs in and reaches the screen you need, so run it (with `from` to skip what you don't need) before driving the page by hand.
 - **Pick the profile** with `list_profiles` and `use_profile` before navigating: switching profiles leaves the page blank. The person named one? Use exactly that one.
 - **`navigate`.** Its result already lists the page's controls and the start of its text, and says `HTTP 404` or `HTTP 500` when the server answered with an error page that may look like the one you asked for.
 
@@ -22,11 +22,14 @@ Kymo is a browser made for agents: one session per agent, which starts on the pr
 
 ## 3. Read little
 
+Every call rereads the whole conversation so far, so the number of calls costs more than the size of each result: a verification of 100 calls on a 150k context reads 15M tokens.
+
 - **`find`** is the cheap read (a few hundred characters): text, a CSS `selector`, a `test_id`, or part of a `label`, `placeholder`, `alt` or `title`, with `nth` for one match. Use it to get the ref of the one control you need.
 - **`snapshot`** is the whole page (2 KB typically, 18 KB seen): take it when you need the full picture, and again after a ref went stale.
 - **`markdown`** reads the page's content (articles, tables, lists) whole. Use it instead of `evaluate` with a regex over `innerText`.
 - **`inspect`** gives one element's state: visible, enabled, checked, focused, its box and the styles you ask for.
 - **`screenshot`** is for what only pixels show: layout, color, overlap. `annotate: true` draws the refs over it when you can't tell which control is which.
+- **A screenshot as evidence** goes to a file with `path`, and you don't open it with Read: a picture in the context is reread by every later call. Decide with `find`, `snapshot` or `inspect`, and take the picture once, at the end.
 - **Every action returns only what changed.** Don't follow each one with a `snapshot`.
 
 ## 4. Act
@@ -36,7 +39,7 @@ Kymo is a browser made for agents: one session per agent, which starts on the pr
 - **"has no visible area"**: the real control is hidden behind a styled one. For a checkbox, radio or switch use `check` / `uncheck`, which click only when needed and confirm the state; otherwise `find` the visible element (its `label`) and click that.
 - **`fill` "did not take the focus"**: `click` or `focus` the field first, then `fill`.
 - A `<select>` takes `select`; a menu shown only under the pointer, `hover` and then `click`; a `confirm` or `prompt`, `dialog` *before* the action that opens it (by default they are accepted); a file input, `upload`.
-- **A known sequence** of several commands (fill a form, submit): `batch` runs them in order and stops at the first that fails.
+- **A known sequence** of several commands (fill a form, submit): `batch` runs them in order and stops at the first that fails. Prefer it to one call per click whenever you already know the refs.
 
 ## 5. Wait in the browser, not in your turns
 
@@ -64,6 +67,7 @@ The action's result mentions console errors and failed requests when there are a
 ## 9. Flows: record what will be repeated
 
 - **`record_start` records a flow, not a video.** Call it, drive the page, add the `wait_for` steps that state what must be true, and `record_stop`, which saves it under its name. Do it for anything you or the person will run again: a login, the setup of a test record.
+- **Name what will be reused.** Automatic flows hold a whole session, dead ends included. When `list_flows` has no named flow for this site, record the login (`<site>-login`) and the way to a screen you will check again (`<site>-<screen>`) with `record_start`, so the next session or verifier finds them by name.
 - Settings such as `set_viewport`, `set_device`, `set_color_scheme`, `set_offline` and `route` stay on until undone, and are flow steps when called while recording. Undo them when you are done.
 - **`run_flow` fails at a step** that no longer finds its element: it shows the page at the failure. `repair_flow` that step with the new element's `role` and `element_name`, then `run_flow` with `from` at that step.
 - **A video** is `video_start` / `video_stop`. **Evidence of a run** (every call, request, console message and a picture after each action) is `trace_start` / `trace_stop`.
